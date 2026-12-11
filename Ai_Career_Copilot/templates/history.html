@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>History</h2>
+{% for report in reports %}
+    <div class="card">
+        <details>
+            <summary>{{ report.role }} <span class="muted">({{ report.date.strftime("%d %b %Y, %H:%M") }})</span></summary>
+            {% with result = report.result %}{% include "_result.html" %}{% endwith %}
+        </details>
+    </div>
+{% else %}
+    <p>No reports yet. <a href="{{ url_for('dashboard') }}">Analyze your resume</a></p>
+{% endfor %}
+{% endblock %}

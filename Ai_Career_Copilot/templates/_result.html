@@ -1,0 +1,9 @@
+<p><strong>Match score:</strong> {{ result.match_score }}/100</p>
+<p>{{ result.summary }}</p>
+{% for title, items in [("Skills", result.skills), ("Missing Skills", result.missing_skills),
+                        ("Roadmap", result.roadmap), ("Resume Tips", result.resume_tips)] %}
+    <h3>{{ title }}</h3>
+    <ul>
+        {% for item in items %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+{% endfor %}

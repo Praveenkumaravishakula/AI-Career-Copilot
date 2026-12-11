@@ -1,0 +1,8 @@
+flask
+sqlalchemy
+pymysql
+certifi
+python-dotenv
+openai
+pypdf
+python-docx
